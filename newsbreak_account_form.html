@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newsbreak媒体开户表单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #dc3545;
+        }
+
+        .form-input.success {
+            border-color: #28a745;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-icon {
+            color: #28a745;
+            margin-left: 10px;
+            display: none;
+        }
+
+        .help-text {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .submit-section {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Newsbreak媒体开户表单</h1>
+            <p>请填写以下信息，我们将为您开通专业的媒体账户</p>
+        </div>
+
+        <div class="form-container">
+            <!-- 进度条 -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">填写进度: 0%</div>
+
+            <form id="accountForm">
+                <!-- 基础客户信息 -->
+                <div class="form-section">
+                    <h2 class="section-title">📋 基础客户信息</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">账户名称 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="accountName" name="accountName" required>
+                            <div class="error-message" id="accountNameError">请输入账户名称</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">公司名称 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="companyName" name="companyName" required>
+                            <div class="error-message" id="companyNameError">请输入公司名称</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">产品行业 <span class="required">*</span></label>
+                            <select class="form-input form-select" id="productIndustry" name="productIndustry" required>
+                                <option value="">请选择产品行业</option>
+                                <option value="电商">电商</option>
+                                <option value="游戏">游戏</option>
+                                <option value="教育">教育</option>
+                                <option value="金融">金融</option>
+                                <option value="旅游">旅游</option>
+                                <option value="健康">健康</option>
+                                <option value="娱乐">娱乐</option>
+                                <option value="其他">其他</option>
+                            </select>
+                            <div class="error-message" id="productIndustryError">请选择产品行业</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">管理邮箱 <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="managementEmail" name="managementEmail" required>
+                            <div class="error-message" id="managementEmailError">请输入有效的邮箱地址</div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label">考核目标 <span class="required">*</span></label>
+                            <textarea class="form-input form-textarea" id="assessmentGoal" name="assessmentGoal" placeholder="请描述您的广告投放考核目标..." required></textarea>
+                            <div class="error-message" id="assessmentGoalError">请输入考核目标</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 业务信息 -->
+                <div class="form-section">
+                    <h2 class="section-title">🚀 业务信息</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">人群画像 <span class="required">*</span></label>
+                            <textarea class="form-input form-textarea" id="audienceProfile" name="audienceProfile" placeholder="请填写年龄、性别等目标用户特征..." required></textarea>
+                            <div class="help-text">填写年龄、性别即可</div>
+                            <div class="error-message" id="audienceProfileError">请填写人群画像</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">考核KPI <span class="required">*</span></label>
+                            <textarea class="form-input form-textarea" id="assessmentKPI" name="assessmentKPI" placeholder="请填写DO ROI等关键绩效指标..." required></textarea>
+                            <div class="help-text">如：DO ROI、转化率等</div>
+                            <div class="error-message" id="assessmentKPIError">请填写考核KPI</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">App变现方式 <span class="required">*</span></label>
+                            <textarea class="form-input form-textarea" id="appMonetization" name="appMonetization" placeholder="请描述应用变现方式，混合变现请填写对应比率..." required></textarea>
+                            <div class="help-text">混合变现请填写对应比率</div>
+                            <div class="error-message" id="appMonetizationError">请填写App变现方式</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">其他渠道投放情况</label>
+                            <textarea class="form-input form-textarea" id="otherChannels" name="otherChannels" placeholder="请描述其他平台的广告投放情况，包括量级、优化手段等..."></textarea>
+                            <div class="help-text">包括量级、优化手段等</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">MMP或Pixel对接方式 <span class="required">*</span></label>
+                            <textarea class="form-input form-textarea" id="integrationMethod" name="integrationMethod" placeholder="请描述MMP或Pixel的对接方式..." required></textarea>
+                            <div class="error-message" id="integrationMethodError">请填写对接方式</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">产品链接 <span class="required">*</span></label>
+                            <input type="url" class="form-input" id="productLink" name="productLink" placeholder="https://..." required>
+                            <div class="error-message" id="productLinkError">请输入有效的产品链接</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">开户链接</label>
+                            <input type="url" class="form-input" id="accountOpeningLink" name="accountOpeningLink" placeholder="https://...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">24小时内购买转化率</label>
+                            <input type="number" class="form-input" id="conversionRate" name="conversionRate" placeholder="0.00" min="0" max="100" step="0.01">
+                            <div class="help-text">下载后24小时内的购买转化情况（%）</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 提交区域 -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        提交开户申请
+                        <span class="loading" id="loadingIcon" style="display: none;"></span>
+                    </button>
+                    <p style="margin-top: 15px; color: #6c757d; font-size: 0.9rem;">
+                        提交后我们的专业团队将在24小时内与您联系
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        class FormValidator {
+            constructor() {
+                this.form = document.getElementById('accountForm');
+                this.submitBtn = document.getElementById('submitBtn');
+                this.loadingIcon = document.getElementById('loadingIcon');
+                this.progressFill = document.getElementById('progressFill');
+                this.progressText = document.getElementById('progressText');
+                
+                this.requiredFields = [
+                    'accountName', 'companyName', 'productIndustry', 'managementEmail',
+                    'assessmentGoal', 'audienceProfile', 'assessmentKPI', 'appMonetization',
+                    'integrationMethod', 'productLink'
+                ];
+                
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.updateProgress();
+            }
+
+            setupEventListeners() {
+                // 表单提交
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+                
+                // 实时验证
+                this.requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field) {
+                        field.addEventListener('input', () => this.validateField(fieldId));
+                        field.addEventListener('blur', () => this.validateField(fieldId));
+                    }
+                });
+
+                // 特殊字段验证
+                document.getElementById('managementEmail').addEventListener('input', () => this.validateEmail('managementEmail'));
+                document.getElementById('productLink').addEventListener('input', () => this.validateUrl('productLink'));
+                document.getElementById('conversionRate').addEventListener('input', () => this.validateNumber('conversionRate'));
+            }
+
+            validateField(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const value = field.value.trim();
+                
+                if (!value) {
+                    this.showError(field, errorElement, '此字段为必填项');
+                    return false;
+                }
+                
+                this.showSuccess(field);
+                return true;
+            }
+
+            validateEmail(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const value = field.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!value) {
+                    this.showError(field, errorElement, '请输入邮箱地址');
+                    return false;
+                }
+                
+                if (!emailRegex.test(value)) {
+                    this.showError(field, errorElement, '请输入有效的邮箱地址');
+                    return false;
+                }
+                
+                this.showSuccess(field);
+                return true;
+            }
+
+            validateUrl(fieldId) {
+                const field = document.getElementById(fieldId);
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const value = field.value.trim();
+                const urlRegex = /^https?:\/\/.+/;
+                
+                if (!value) {
+                    this.showError(field, errorElement, '请输入产品链接');
+                    return false;
+                }
+                
+                if (!urlRegex.test(value)) {
+                    this.showError(field, errorElement, '请输入有效的URL地址（以http://或https://开头）');
+                    return false;
+                }
+                
+                this.showSuccess(field);
+                return true;
+            }
+
+            validateNumber(fieldId) {
+                const field = document.getElementById(fieldId);
+                const value = parseFloat(field.value);
+                
+                if (field.value && (isNaN(value) || value < 0 || value > 100)) {
+                    field.style.borderColor = '#dc3545';
+                    return false;
+                }
+                
+                field.style.borderColor = '#e1e5e9';
+                return true;
+            }
+
+            showError(field, errorElement, message) {
+                field.classList.remove('success');
+                field.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+
+            showSuccess(field) {
+                field.classList.remove('error');
+                field.classList.add('success');
+                const errorElement = document.getElementById(field.id + 'Error');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            }
+
+            updateProgress() {
+                let completedFields = 0;
+                this.requiredFields.forEach(fieldId => {
+                    const field = document.getElementById(fieldId);
+                    if (field && field.value.trim()) {
+                        completedFields++;
+                    }
+                });
+                
+                const progress = Math.round((completedFields / this.requiredFields.length) * 100);
+                this.progressFill.style.width = progress + '%';
+                this.progressText.textContent = `填写进度: ${progress}%`;
+            }
+
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                // 验证所有必填字段
+                let isValid = true;
+                this.requiredFields.forEach(fieldId => {
+                    if (!this.validateField(fieldId)) {
+                        isValid = false;
+                    }
+                });
+                
+                if (!isValid) {
+                    alert('请完善所有必填字段');
+                    return;
+                }
+                
+                // 显示加载状态
+                this.submitBtn.disabled = true;
+                this.loadingIcon.style.display = 'inline-block';
+                this.submitBtn.textContent = '提交中...';
+                
+                try {
+                    // 收集表单数据
+                    const formData = new FormData(this.form);
+                    const data = Object.fromEntries(formData.entries());
+                    
+                    // 模拟API调用
+                    await this.submitForm(data);
+                    
+                    // 提交成功
+                    alert('开户申请提交成功！我们的团队将在24小时内与您联系。');
+                    this.form.reset();
+                    this.updateProgress();
+                    
+                } catch (error) {
+                    alert('提交失败，请稍后重试：' + error.message);
+                } finally {
+                    // 恢复按钮状态
+                    this.submitBtn.disabled = false;
+                    this.loadingIcon.style.display = 'none';
+                    this.submitBtn.textContent = '提交开户申请';
+                }
+            }
+
+            async submitForm(data) {
+                // 模拟API调用延迟
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // 这里应该是实际的API调用
+                console.log('提交的数据:', data);
+                
+                // 模拟成功响应
+                return { success: true, message: '提交成功' };
+            }
+        }
+
+        // 页面加载完成后初始化表单验证
+        document.addEventListener('DOMContentLoaded', () => {
+            new FormValidator();
+        });
+
+        // 实时更新进度
+        document.addEventListener('input', () => {
+            if (window.formValidator) {
+                window.formValidator.updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>
